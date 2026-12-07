@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dipiya ❤️</title>
+<style>
+:root{--bg:#090609;--red:#ff315b;--gold:#f6d79a;--pink:#ffb4c5}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#3a1022 0%,#160912 45%,#070508 100%);color:#fff;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:45px 45px}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:28px 18px 70px;text-align:center}
+.kicker{letter-spacing:5px;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif;margin-top:26px}
+h1{font-size:clamp(42px,10vw,76px);line-height:1.02;margin:18px 0 12px;color:#fff;text-shadow:0 0 25px #ff315b88}
+h1 span{color:var(--pink);font-style:italic}.sub{color:#e9cbd3;font:14px Arial,sans-serif;letter-spacing:1px}
+.panel{margin:28px auto;padding:26px 20px;border:1px solid #f6d79a55;border-radius:22px;background:linear-gradient(145deg,#ffffff10,#ffffff04);box-shadow:0 15px 55px #0008;backdrop-filter:blur(8px)}
+.count-label{font:11px Arial,sans-serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.countdown{display:flex;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.unit{min-width:67px;padding:12px 8px;border-radius:13px;background:#ffffff0d;border:1px solid #ffffff20}
+.unit b{display:block;font: bold 30px Arial,sans-serif;color:#fff}.unit small{font:9px Arial,sans-serif;letter-spacing:2px;color:#eab9c7}
+button{border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(110deg,#ff315b,#b51645);color:white;font-weight:bold;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 28px #ff315b55}
+button:hover{transform:translateY(-2px)}.envelope{font-size:68px;filter:drop-shadow(0 0 18px #ff315b77);margin:12px}
+#letter{display:none;text-align:left;line-height:1.9;color:#f8e8ed;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}
+#typedWish{white-space:pre-wrap;overflow-wrap:anywhere}
+.cursor{display:inline-block;color:var(--pink);animation:blink .8s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+#letter h2{text-align:center;color:var(--gold);font-size:30px}
+.signature{text-align:right;color:var(--pink);font-style:italic;font-size:21px}
+.section-title{color:var(--gold);font-size:27px;margin:55px 0 12px}
+.memories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.photo{min-height:155px;border:1px dashed #f6d79a88;border-radius:16px;background:#ffffff09;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#e8c4cf;font:12px Arial,sans-serif;padding:12px}
+.photo input{max-width:100%;font-size:11px}.photo img{width:100%;height:170px;object-fit:cover;border-radius:11px;display:none}
+.footer{margin-top:55px;color:#d8aeba;font:12px Arial,sans-serif;letter-spacing:1px}
+.heart{position:fixed;bottom:-30px;color:#ff6385;opacity:.7;animation:float 9s linear infinite;pointer-events:none;z-index:0}
+@keyframes float{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.hidden{display:none}
+@media(max-width:430px){.memories{grid-template-columns:1fr}.photo{min-height:125px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="kicker">A little surprise made with love</div>
+ <h1>Happy Birthday,<br><span>Dipiya</span> ❤️</h1>
+ <p class="sub">A little surprise, made from my heart, only for you. ❤️</p>
+ <section class="panel">
+  <div class="count-label" id="countTitle">The birthday countdown</div>
+  <div class="countdown" id="countdown">
+   <div class="unit"><b id="days">00</b><small>DAYS</small></div>
+   <div class="unit"><b id="hours">00</b><small>HOURS</small></div>
+   <div class="unit"><b id="mins">00</b><small>MINUTES</small></div>
+   <div class="unit"><b id="secs">00</b><small>SECONDS</small></div>
+  </div>
+  <p id="countNote" class="sub">Counting down to 8 December 2026 ✨</p>
+ </section>
+ <section class="panel">
+  <div class="envelope">💌</div>
+  <p class="count-label">A letter, just for you</p>
+  <p class="sub">There are a few things I wanted to tell you...</p>
+  <button id="openBtn" onclick="openLetter()">OPEN YOUR LETTER ❤️</button>
+  <article id="letter">
+   <h2>To my favourite person, Dipiya 💗</h2>
+   <div id="typedWish"></div><span class="cursor" id="cursor">▋</span>
+  </article>
+ </section>
+ <div class="footer">MADE WITH ❤️ FOR DIPIYA</div>
+</main>
+<script>
+const target = new Date('2026-12-08T00:00:00+05:30').getTime();
+function tick(){
+ const now=Date.now(), diff=target-now;
+ if(diff<=0){document.getElementById('countTitle').textContent='Your birthday is here!';document.getElementById('countNote').textContent='The wait is over — let the celebrations begin! 🎉';['days','hours','mins','secs'].forEach(x=>document.getElementById(x).textContent='00');return}
+ const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ document.getElementById('days').textContent=String(d).padStart(2,'0');document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('mins').textContent=String(m).padStart(2,'0');document.getElementById('secs').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+function openLetter(){document.getElementById('letter').style.display='block';document.getElementById('openBtn').style.display='none';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});hearts();typeWish();}
+
+const exactWish = "Happiest birthday mere sabse khass person ko, pata hai aaj ka din mere liye kitna khass hai ?🤔🤌🏻😁  Kiukii aaj us shaks ka janamdin hai jise sochte hii mere chahre pe smile aajatii hai 😌🫠🧿💗..... Aapnii ek smile walii photo mera pura din bana detii hai jisse dekh ke bdii se bdii pareshaniya bhul jata huu 😌🫠💗..... Or aaj ka din bss tussii ka hai or sirf tussii ka so enjoy uu day have a lovely day or day to lovely hoga hii kiukii me jo huu kal sath me tussii ke 😌😁🫠.... Apko life har vo chizz mile jisse tum pana chahte ho or kbhii vii apke life me kisi vii chizz kii kamii na ho merii bless haina tussii ke sath or always always happy or smile krte rho 😌🧿🧿🫠💗..... Or aap mere liye boht hii mahatwpun ho boht boht boht jada or humesha rhoge 🧿🤌🏻💎.... Aapse baat krna , apkii fikr krna , apko khush dekhna ye chizze ksm se muje boht pasand hai pn tussii muje mn krta hai vo muje bilkul psn nhii 🥲🫠💗🧿🤌🏻..... Tussii ka khyaal din me boht baar aata hai kii tussii pss hota to tussii pss hota to esa or muje lgta vii hai kii tussii pss hai 😌🫠🧿.... Or haan thnku merii life me aane ke liye merii baat soone ke liye mujse samjhne ke liye or mera bilkul ek chote bacche kii tarah dhyan rkhne ke liye mamma aap sach me mere liye boht boht boht special ho happiest birthday mamma aaj ka din aapka hai enjoy khush raho haste rho or sada mere raho 😌🫠🧿💗💎🫂😂";
+function typeWish(){
+ const out=document.getElementById('typedWish');
+ const cursor=document.getElementById('cursor');
+ let i=0;
+ const speed=13;
+ function step(){
+  if(i<exactWish.length){out.textContent+=exactWish.charAt(i);i++;setTimeout(step,speed);}
+  else if(cursor){cursor.style.display='none';}
+ }
+ step();
+}
+
+
+function hearts(){for(let i=0;i<24;i++){const h=document.createElement('div');h.className='heart';h.textContent=['❤','♥','♡'][i%3];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(5+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),11000)}}
+</script>
+</body></html>
